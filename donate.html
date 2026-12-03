@@ -1,0 +1,14 @@
+---
+title: Donate
+permalink: /donate/
+---
+{%- assign app = site.data.app -%}
+<div class="sp-prose">
+  <p><span class="todo">[[TODO: donate: intro]]</span></p>
+  <div class="sp-card">
+    <h2 class="sp-card-title">{% include icon.html name="favorite" %}GitHub Sponsors</h2>
+    <p class="sp-muted"><span class="todo">[[TODO: what sponsorship supports]]</span></p>
+    {%- comment %} Set `sponsors:` in _data/app.yml to enable the button. {% endcomment %}
+    <a class="sp-btn" {% if app.sponsors != "" %}href="{{ app.sponsors }}"{% else %}aria-disabled="true"{% endif %}>{% include icon.html name="favorite" %}Sponsor</a>
+  </div>
+</div>

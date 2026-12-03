@@ -1,0 +1,44 @@
+---
+layout: home
+---
+{%- assign app = site.data.app -%}
+<section class="sp-hero">
+  <div>
+    <h1><span class="todo">[[TODO: headline]]</span></h1>
+    <p class="sp-hero-sub"><span class="todo">[[TODO: subheadline: one or two sentences on what the app does]]</span></p>
+    <div class="sp-btnrow">
+      <a class="sp-btn" href="{{ '/download/' | relative_url }}">{% include icon.html name="download" %}Download</a>
+      <a class="sp-btn sp-btn-outline" href="{{ '/demo/' | relative_url }}">{% include icon.html name="play_circle" %}Demo</a>
+    </div>
+    <p class="sp-meta">{% if app.beta %}<span class="sp-chip sp-chip-primary">Beta</span>{% endif %}<span>v{{ app.version }}</span><span>macOS · Windows · Linux</span></p>
+  </div>
+  <div class="sp-card sp-shot">
+    <picture>
+      <source type="image/webp" srcset="{{ '/assets/img/screens/library-800.webp' | relative_url }} 800w, {{ '/assets/img/screens/library-1600.webp' | relative_url }} 1600w" sizes="(max-width: 72rem) 100vw, 70rem">
+      <img src="{{ '/assets/img/screens/library-1600.webp' | relative_url }}" width="1600" height="1184" alt="[[TODO: alt text for the library screenshot]]">
+    </picture>
+  </div>
+</section>
+
+<section class="sp-section">
+  <h2><span class="todo">[[TODO: features heading]]</span></h2>
+  <div class="sp-grid">
+    {%- for i in (1..6) %}
+    <div class="sp-card">
+      <h3 class="sp-card-title">{% include icon.html name="star_outline" %}<span class="todo">[[TODO: feature {{ i }} title (and pick an icon)]]</span></h3>
+      <p class="sp-muted"><span class="todo">[[TODO: feature {{ i }} description]]</span></p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- if site.posts.size > 0 %}
+<section class="sp-section">
+  <h2>Blog</h2>
+  <ul class="sp-postlist">
+    {%- for post in site.posts limit: 3 %}
+    <li>{% include postcard.html post=post %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

@@ -69,7 +69,7 @@ _posts/                 empty (you write the posts)
 Initial build ≈ 1–1.5 hours of working time in this session (scaffold + theming ≈ 30 min, title bar/components ≈ 20 min, five pages + blog ≈ 30 min, deploy workflow + local verification ≈ 15 min), plus your review/tweak rounds. All page copy and blog posts are yours to write into the `[[TODO: …]]` slots.
 
 ## Status
-- Plan approved in principle (2026-12-02); build not started. CLAUDE.md committed on branch `add-claude-md` (not pushed).
+- Plan approved in principle (2026-12-02). Initial build done 2026-12-02 on branch `add-claude-md` (uncommitted at time of writing); all copy slots are `[[TODO: …]]`.
 - Local env: Ruby 3.4.1 (chruby, `~/.rubies/ruby-3.4.1`), Jekyll 4.4.1 already installed. 4.4.1 is the latest release.
 - Open item for the user: private repo + GitHub Pages requires GitHub Pro/Team.
 

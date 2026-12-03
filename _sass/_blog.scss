@@ -1,0 +1,20 @@
+.sp-postlist { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.sp-postcard h2, .sp-postcard h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.sp-postcard p { margin: .4rem 0 0; color: var(--sp-text-dim); }
+.sp-meta { font-size: .85rem; color: var(--sp-text-faint); display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; }
+.sp-meta .icon { font-size: 1rem; }
+
+.sp-post-header { margin-bottom: 2rem; }
+.sp-post-header h1 { margin-bottom: .5rem; }
+.sp-post-body { font-size: 1.05rem; }
+.sp-post-body img { border-radius: .6rem; border: 1px solid var(--sp-border); }
+
+.sp-pager { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-top: 3rem; }
+.sp-pager a { padding: .9rem 1.1rem; }
+.sp-pager .sp-next { text-align: right; grid-column: 2; }
+.sp-pager-label { display: block; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--sp-text-faint); }
+.sp-pager-title { font-family: var(--sp-display); font-weight: 600; }
+@media (max-width: 640px) {
+  .sp-pager { grid-template-columns: 1fr; }
+  .sp-pager .sp-next { grid-column: 1; }
+}

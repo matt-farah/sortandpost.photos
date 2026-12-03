@@ -1,0 +1,64 @@
+---
+title: Download
+permalink: /download/
+---
+{%- assign app = site.data.app -%}
+{%- capture base %}{{ app.releases }}/download/v{{ app.version }}/{% endcapture -%}
+<p class="sp-meta">{% if app.beta %}<span class="sp-chip sp-chip-primary">Beta</span>{% endif %}<span>v{{ app.version }}</span><span>{{ app.released | date: "%B %-d, %Y" }}</span></p>
+
+<p><span class="todo">[[TODO: intro paragraph]]</span></p>
+
+{%- if app.beta %}
+<div class="sp-notice">{% include icon.html name="warning_amber" %}<div><span class="todo">[[TODO: beta notice]]</span></div></div>
+{%- endif %}
+
+<div class="sp-recommend sp-btnrow" id="sp-recommended" hidden>
+  <a class="sp-btn" href="#">{% include icon.html name="download" %}<span>Download for <span data-os-label></span></span></a>
+</div>
+
+<section class="sp-section">
+  <div class="sp-grid">
+    {%- for entry in app.downloads %}{% assign os = entry[1] %}
+    <div class="sp-card" id="dl-{{ entry[0] }}" data-os-name="{{ os.name }}">
+      <h2 class="sp-card-title">{% include icon.html name=os.icon %}{{ os.name }}</h2>
+      <p class="sp-muted"><span class="todo">[[TODO: {{ os.name }} requirements / install notes]]</span></p>
+      <ul class="sp-filelist">
+        {%- for f in os.files %}{% assign file = f.file | replace: "VERSION", app.version %}
+        <li>
+          <a class="sp-btn sp-btn-sm" href="{{ base }}{{ file }}" data-file data-label="{{ f.label }}"{% if file contains "x86_64" %} data-arch="x86_64"{% elsif file contains "aarch64" %} data-arch="aarch64"{% endif %}>{% include icon.html name="download" %}{{ f.label }}</a>
+          <span class="sp-filename">{{ file }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="sp-section">
+  <div class="sp-grid">
+    <div class="sp-card">
+      <h2 class="sp-card-title">{% include icon.html name="verified" %}SHA256SUMS</h2>
+      <p class="sp-muted"><span class="todo">[[TODO: how to verify a download]]</span></p>
+      <a class="sp-btn sp-btn-sm sp-btn-outline" href="{{ base }}{{ app.checksums }}">{% include icon.html name="description" %}{{ app.checksums }}</a>
+    </div>
+    <div class="sp-card">
+      <h2 class="sp-card-title">{% include icon.html name="history" %}All releases</h2>
+      <p class="sp-muted"><span class="todo">[[TODO: note on older releases / changelog]]</span></p>
+      <a class="sp-btn sp-btn-sm sp-btn-outline" href="{{ app.releases }}">{% include icon.html name="open_in_new" %}GitHub Releases</a>
+    </div>
+    <div class="sp-card">
+      <h2 class="sp-card-title">{% include icon.html name="code" %}From source</h2>
+      <p class="sp-muted"><span class="todo">[[TODO: from-source notes]]</span></p>
+      <pre><code>brew install exiftool
+uv sync
+uv run python -m sortandpost</code></pre>
+    </div>
+    <div class="sp-card">
+      <h2 class="sp-card-title">{% include icon.html name="dns" %}Docker</h2>
+      <p class="sp-muted"><span class="todo">[[TODO: Docker notes]]</span></p>
+      <pre><code>cp .env.example .env
+docker compose up --build</code></pre>
+    </div>
+  </div>
+</section>

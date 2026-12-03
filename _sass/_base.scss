@@ -1,0 +1,132 @@
+// Ported from the app's _THEME_CSS (app.py). The :root values are only the
+// fallback; html[data-season] blocks in main.scss set every token.
+
+@font-face {
+  font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/assets/fonts/roboto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Roboto"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/assets/fonts/roboto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Material Icons"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("/assets/fonts/material-icons.woff2") format("woff2");
+}
+
+:root {
+  --sp-bg: #faf8f4;
+  --sp-surface: #ffffff;
+  --sp-surface-2: #f2ede3;
+  --sp-border: #ddd0ba;
+  --sp-text: #2c2823;
+  --sp-text-dim: #6b6357;
+  --sp-text-faint: #9c9284;
+  --sp-shadow: 0 1px 2px rgba(44,40,35,.06), 0 10px 28px -14px rgba(44,40,35,.22);
+  --sp-shadow-lg: 0 2px 6px rgba(44,40,35,.09), 0 22px 48px -20px rgba(44,40,35,.34);
+  --sp-primary: #4f46e5;
+  --sp-on-primary: #ffffff;
+  --sp-focus: #fbbf24;
+  --sp-statusbar-bg: #201b15;
+  --sp-statusbar-fg: #c9beac;
+  --sp-statusbar-border: #3c332a;
+  --sp-positive: #3f9d6d;
+  --sp-negative: #c0392b;
+  --sp-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+                "Hoefler Text", Cambria, Georgia, serif;
+  --sp-body: "Roboto", "-apple-system", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+             "Courier New", monospace;
+  --sp-max: 72rem;
+  color-scheme: light;
+}
+@mixin dark-shadows {
+  --sp-shadow: 0 1px 2px rgba(0,0,0,.32), 0 12px 30px -16px rgba(0,0,0,.62);
+  --sp-shadow-lg: 0 2px 6px rgba(0,0,0,.4), 0 26px 56px -22px rgba(0,0,0,.72);
+  color-scheme: dark;
+}
+html[data-theme="dark"] { @include dark-shadows; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) { @include dark-shadows; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background-color: var(--sp-bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sp-bg);
+  color: var(--sp-text);
+  font-family: var(--sp-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+::selection { background: color-mix(in srgb, var(--sp-primary) 26%, transparent); }
+
+.sp-display, h1, h2, h3, h4 {
+  font-family: var(--sp-display);
+  letter-spacing: .005em;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 1.6em 0 .5em; }
+h1 { font-size: 1.875rem; margin-top: 0; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+p, ul, ol { margin: 0 0 1em; }
+a { color: var(--sp-primary); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+code, pre, kbd { font-family: var(--sp-mono); font-size: .9em; }
+code { background: var(--sp-surface-2); padding: .1em .35em; border-radius: .3rem; }
+pre {
+  background: var(--sp-surface); border: 1px solid var(--sp-border); border-radius: .6rem;
+  padding: 1rem; overflow-x: auto; line-height: 1.45;
+}
+pre code { background: none; padding: 0; }
+hr { border: 0; border-top: 1px solid var(--sp-border); margin: 2rem 0; }
+blockquote {
+  margin: 0 0 1em; padding: .25rem 1rem; color: var(--sp-text-dim);
+  border-left: 3px solid var(--sp-border);
+}
+
+.sp-muted { color: var(--sp-text-dim); }
+.sp-faint { color: var(--sp-text-faint); }
+
+.icon {
+  font-family: "Material Icons";
+  font-weight: normal; font-style: normal;
+  font-size: 1.25rem; line-height: 1;
+  display: inline-block; vertical-align: middle;
+  letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal;
+  direction: ltr; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  font-feature-settings: "liga";
+  user-select: none;
+}
+
+.sp-container { width: 100%; max-width: var(--sp-max); margin: 0 auto; padding: 0 1.25rem; }
+.sp-main { padding-top: 2.5rem; padding-bottom: 4rem; }
+.sp-prose { max-width: 44rem; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* copy placeholders: [[TODO: …]] -- `grep -rn "TODO:"` lists them all */
+.todo {
+  outline: 2px dashed var(--sp-primary);
+  outline-offset: 2px;
+  border-radius: .2rem;
+  background: color-mix(in srgb, var(--sp-primary) 8%, transparent);
+}

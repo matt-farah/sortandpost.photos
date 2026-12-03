@@ -1,0 +1,44 @@
+# Bump `version` (and `released`) after each app release: every download link follows.
+version: 3.0.2
+released: 2026-11-16
+beta: true
+
+repo: https://github.com/matt-farah/sortandpost
+releases: https://github.com/matt-farah/sortandpost/releases
+issues: https://github.com/matt-farah/sortandpost/issues
+security: https://github.com/matt-farah/sortandpost/security/advisories/new
+sponsors: ""   # GitHub Sponsors URL, once it exists (the Donate button stays hidden until then)
+
+# File names under releases/download/v<version>/ ; VERSION is replaced with `version`.
+downloads:
+  macos:
+    name: macOS
+    icon: laptop_mac
+    files:
+      - label: Apple Silicon (.dmg)
+        file: sortandpost-VERSION-arm64.dmg
+  windows:
+    name: Windows
+    icon: desktop_windows
+    files:
+      - label: Installer (.exe)
+        file: sortandpost-VERSION-setup.exe
+      - label: Portable (.zip)
+        file: sortandpost-VERSION-win-x64.zip
+  linux:
+    name: Linux
+    icon: terminal
+    files:
+      - label: x86_64 AppImage
+        file: sortandpost-VERSION-x86_64.AppImage
+      - label: aarch64 AppImage
+        file: sortandpost-VERSION-aarch64.AppImage
+checksums: SHA256SUMS.txt
+
+nav:
+  - { title: Home, url: /, icon: home }
+  - { title: Download, url: /download/, icon: download }
+  - { title: Demo, url: /demo/, icon: play_circle }
+  - { title: Blog, url: /blog/, icon: article }
+  - { title: About, url: /about/, icon: info }
+  - { title: Donate, url: /donate/, icon: favorite }

@@ -1,0 +1,4 @@
+{%- comment -%} themes.season_for() at build time: (month % 12) // 3 -> winter/spring/summer/fall {%- endcomment -%}
+{%- assign _m = site.time | date: "%-m" | plus: 0 | modulo: 12 | divided_by: 3 -%}
+{%- assign _seasons = "winter,spring,summer,fall" | split: "," -%}
+{%- assign build_season = _seasons[_m] -%}

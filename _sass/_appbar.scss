@@ -1,0 +1,119 @@
+// Title bar + status bar, ported from the app's .sp-appbar / .sp-nav / .sp-statusbar.
+
+.sp-appbar {
+  position: sticky; top: 0; z-index: 50;
+  background-color: color-mix(in srgb, var(--sp-bg) 82%, transparent);
+  color: var(--sp-text);
+  border-bottom: 1px solid var(--sp-border);
+  -webkit-backdrop-filter: saturate(1.6) blur(10px);
+  backdrop-filter: saturate(1.6) blur(10px);
+}
+.sp-appbar::after {  /* the season's palette as a hairline stripe */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: var(--sp-season-stripe, transparent); pointer-events: none;
+}
+.sp-appbar-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 60px; padding: .5rem 1rem;
+}
+.sp-brand { display: flex; align-items: center; gap: .5rem; white-space: nowrap; min-width: 0; }
+.sp-brand-logo { display: flex; align-items: center; }
+.sp-wordmark { font-size: 1.25rem; font-weight: 600; line-height: 1.75rem; }
+.sp-version { font-size: 11px; }
+
+/* the logo: the dark version (white frame) on a dark bar */
+.sp-logo { height: 26px; width: auto; display: block; }
+.sp-logo-dark { display: none; }
+html[data-theme="dark"] {
+  .sp-logo-light { display: none; }
+  .sp-logo-dark { display: block; }
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    .sp-logo-light { display: none; }
+    .sp-logo-dark { display: block; }
+  }
+}
+
+.sp-navlist { display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.sp-nav {
+  display: inline-flex; align-items: center; gap: .25rem;
+  color: var(--sp-text-dim);
+  text-decoration: none !important;
+  font-size: .875rem;
+  padding: .2rem .55rem;
+  border-radius: .4rem;
+  transition: color .12s, background-color .12s;
+}
+.sp-nav:hover { color: var(--sp-text); background-color: var(--sp-surface-2); }
+.sp-nav-active { color: var(--sp-primary); font-weight: 600; }
+.sp-nav .icon { font-size: 1.05rem; }
+.sp-wordmark.sp-nav { color: var(--sp-text); font-size: 1.25rem; }
+
+.sp-controls { display: flex; align-items: center; gap: .25rem; }
+.sp-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.1rem; height: 2.1rem; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  color: var(--sp-text-dim);
+  transition: color .12s, background-color .12s;
+}
+.sp-iconbtn:hover, .sp-iconbtn[aria-expanded="true"] { color: var(--sp-text); background-color: var(--sp-surface-2); }
+.sp-iconbtn .icon { font-size: 1.2rem; }
+summary.sp-iconbtn { list-style: none; }
+summary.sp-iconbtn::-webkit-details-marker { display: none; }
+
+/* theme controls need JS; hidden until the boot script marks the page */
+.sp-js-only { display: none !important; }
+html[data-js] .sp-js-only { display: inline-flex !important; }
+
+/* season menu: the app's settings swatches, in a popover */
+.sp-menu { position: relative; }
+.sp-menu-panel {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 60;
+  display: grid; gap: .5rem; padding: .6rem; width: max-content;
+  background: var(--sp-surface); color: var(--sp-text);
+  border: 1px solid var(--sp-border); border-radius: .6rem; box-shadow: var(--sp-shadow-lg);
+}
+.sp-menu-panel[hidden] { display: none; }
+.sp-swatch {
+  display: flex; flex-direction: column; gap: .35rem; cursor: pointer; text-align: left;
+  font: inherit; font-size: .875rem; color: var(--sp-text);
+  padding: .5rem; border-radius: .6rem; border: 2px solid var(--sp-border);
+  background-color: var(--sp-surface); min-width: 8.5rem;
+  transition: border-color .12s, transform .12s;
+}
+.sp-swatch:hover { transform: translateY(-1px); }
+.sp-swatch[aria-checked="true"] { border-color: var(--sp-primary); }
+.sp-swatch-label { display: flex; align-items: center; gap: .35rem; }
+.sp-swatch-label .icon { font-size: 1.05rem; }
+.sp-swatch-strip { display: flex; height: 1.1rem; border-radius: .3rem; overflow: hidden; }
+.sp-strip-auto { background: var(--sp-season-stripe); }
+
+/* narrow screens: the nav folds into a menu */
+.sp-mobilenav { display: none; }
+@media (max-width: 640px) {
+  .sp-appbar-inner { flex-wrap: nowrap; gap: .5rem; }
+  .sp-desktopnav { display: none; }
+  .sp-mobilenav { display: block; }
+  .sp-version { display: none; }
+  .sp-mobilenav .sp-menu-panel { min-width: 12rem; }
+  .sp-mobilenav .sp-navlist { flex-direction: column; align-items: stretch; }
+  .sp-mobilenav .sp-nav { display: flex; padding: .5rem .6rem; font-size: 1rem; }
+}
+
+/* status bar -> footer */
+.sp-statusbar {
+  background-color: var(--sp-statusbar-bg);
+  color: var(--sp-statusbar-fg);
+  border-top: 1px solid var(--sp-statusbar-border);
+  font-size: .72rem;
+}
+.sp-statusbar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem 1.25rem; padding: .5rem 1rem;
+}
+.sp-statusbar a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .25rem; }
+.sp-statusbar a:hover { text-decoration: underline; }
+.sp-statusbar .icon { font-size: .95rem; }
+.sp-statusbar-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }

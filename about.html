@@ -1,0 +1,20 @@
+---
+title: About
+permalink: /about/
+---
+{%- assign app = site.data.app -%}
+<div class="sp-prose">
+  <p><span class="todo">[[TODO: about: intro]]</span></p>
+
+  <h2><span class="todo">[[TODO: section heading]]</span></h2>
+  <p><span class="todo">[[TODO: section text]]</span></p>
+
+  <h2><span class="todo">[[TODO: section heading]]</span></h2>
+  <p><span class="todo">[[TODO: section text]]</span></p>
+
+  <div class="sp-btnrow">
+    <a class="sp-btn sp-btn-outline" href="{{ app.repo }}">{% include icon.html name="code" %}Repository</a>
+    <a class="sp-btn sp-btn-outline" href="{{ app.issues }}">{% include icon.html name="bug_report" %}Issues</a>
+    <a class="sp-btn sp-btn-outline" href="{{ app.security }}">{% include icon.html name="shield" %}Security advisories</a>
+  </div>
+</div>

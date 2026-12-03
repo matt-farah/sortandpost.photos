@@ -1,0 +1,43 @@
+<header class="sp-appbar">
+  <div class="sp-appbar-inner">
+    <div class="sp-brand">
+      <a class="sp-brand-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
+        <img class="sp-logo sp-logo-light" src="{{ '/assets/img/logo-light.svg' | relative_url }}" alt="" width="22" height="26">
+        <img class="sp-logo sp-logo-dark" src="{{ '/assets/img/logo-dark.svg' | relative_url }}" alt="" width="22" height="26">
+      </a>
+      <a class="sp-display sp-wordmark sp-nav" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <span class="sp-version sp-faint">{{ site.data.app.version }}</span>
+    </div>
+
+    <nav class="sp-desktopnav" aria-label="Main">{% include navlist.html %}</nav>
+
+    <div class="sp-controls">
+      <button type="button" class="sp-iconbtn sp-js-only" id="sp-theme-toggle" aria-label="Theme: system" title="Theme: system">
+        <span class="icon" aria-hidden="true">brightness_auto</span>
+      </button>
+
+      <div class="sp-menu sp-js-only" id="sp-season-menu">
+        <button type="button" class="sp-iconbtn" aria-haspopup="true" aria-expanded="false" aria-controls="sp-season-panel" aria-label="Season" title="Season">
+          <span class="icon" aria-hidden="true">{{ site.data.themes[build_season].icon }}</span>
+        </button>
+        <div class="sp-menu-panel" id="sp-season-panel" role="radiogroup" aria-label="Season" hidden>
+          <button type="button" class="sp-swatch" role="radio" aria-checked="false" data-season="auto">
+            <span class="sp-swatch-label">{% include icon.html name="event_repeat" %}Auto</span>
+            <span class="sp-swatch-strip sp-strip-auto"></span>
+          </button>
+          {%- for s in site.data.themes %}{% assign sicon = s[1].icon %}
+          <button type="button" class="sp-swatch" role="radio" aria-checked="false" data-season="{{ s[0] }}">
+            <span class="sp-swatch-label">{% include icon.html name=sicon %}{{ s[1].label }}</span>
+            <span class="sp-swatch-strip">{% for c in s[1].palette %}<span style="flex:1;background:{{ c }}"></span>{% endfor %}</span>
+          </button>
+          {%- endfor %}
+        </div>
+      </div>
+
+      <details class="sp-menu sp-mobilenav">
+        <summary class="sp-iconbtn" aria-label="Menu" title="Menu"><span class="icon" aria-hidden="true">menu</span></summary>
+        <nav class="sp-menu-panel" aria-label="Main">{% include navlist.html %}</nav>
+      </details>
+    </div>
+  </div>
+</header>

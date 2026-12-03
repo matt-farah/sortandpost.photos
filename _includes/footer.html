@@ -1,0 +1,12 @@
+<footer class="sp-statusbar">
+  <div class="sp-statusbar-inner">
+    <span class="todo">[[TODO: footer text]]</span>
+    <span class="sp-statusbar-links">
+      <a href="{{ site.data.app.repo }}">{% include icon.html name="code" %}GitHub</a>
+      <a href="{{ site.data.app.issues }}">{% include icon.html name="bug_report" %}Issues</a>
+      <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss_feed" %}RSS</a>
+      {%- assign bicon = site.data.themes[build_season].icon %}
+      <span class="sp-footer-season">{% include icon.html name=bicon %}<span>{{ site.data.themes[build_season].label }}</span></span>
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+<article class="sp-container sp-main">
+  <div class="sp-prose">
+    <header class="sp-post-header">
+      <h1>{{ page.title }}</h1>
+      <div class="sp-meta">
+        <span>{% include icon.html name="calendar_today" %} <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+        <span>{% include icon.html name="schedule" %} {{ minutes }} min read</span>
+        {%- for tag in page.tags %}<span class="sp-chip sp-chip-primary">{{ tag }}</span>{% endfor %}
+      </div>
+    </header>
+    <div class="sp-post-body">
+{{ content }}
+    </div>
+    <nav class="sp-pager" aria-label="Posts">
+      {%- if page.previous %}
+      <a class="sp-card sp-prev" href="{{ page.previous.url | relative_url }}"><span class="sp-pager-label">Previous</span><span class="sp-pager-title">{{ page.previous.title }}</span></a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="sp-card sp-next" href="{{ page.next.url | relative_url }}"><span class="sp-pager-label">Next</span><span class="sp-pager-title">{{ page.next.title }}</span></a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>
