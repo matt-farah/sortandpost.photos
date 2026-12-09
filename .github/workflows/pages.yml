@@ -21,7 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
-          bundler-cache: true   # reads .ruby-version
+          # Newer runner images only ship the latest patch of each series,
+          # so track 3.4.x here instead of the exact .ruby-version pin.
+          ruby-version: "3.4"
+          bundler-cache: true
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build
