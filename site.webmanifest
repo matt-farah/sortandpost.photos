@@ -8,6 +8,6 @@ layout: null
     { "src": "{{ '/icon-192.png' | relative_url }}", "sizes": "192x192", "type": "image/png" },
     { "src": "{{ '/icon-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png" }
   ],
-  "start_url": "/",
+  "start_url": "{{ '/' | relative_url }}",
   "display": "browser"
 }
