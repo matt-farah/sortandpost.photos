@@ -1,0 +1,8 @@
+<ul class="sp-navlist">
+  {%- for item in site.data.app.nav %}
+  {%- assign active = false %}
+  {%- if item.url == "/" %}{% if page.url == "/" %}{% assign active = true %}{% endif %}
+  {%- else %}{% assign prefix = page.url | slice: 0, item.url.size %}{% if prefix == item.url %}{% assign active = true %}{% endif %}{% endif %}
+  <li><a class="sp-nav{% if active %} sp-nav-active{% endif %}" href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{% include icon.html name=item.icon %}<span>{{ item.title }}</span></a></li>
+  {%- endfor %}
+</ul>

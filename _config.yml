@@ -1,0 +1,37 @@
+title: sortandpost.photos
+description: "[[TODO: site description, used in <meta> tags and the feed]]"
+url: https://sortandpost.photos
+baseurl: ""
+lang: en
+
+permalink: /blog/:year/:title/
+
+markdown: kramdown
+sass:
+  style: compressed
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - PLAN.md
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .ruby-version
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - tools

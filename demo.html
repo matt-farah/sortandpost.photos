@@ -1,0 +1,30 @@
+---
+title: Demo
+permalink: /demo/
+---
+<p class="sp-prose"><span class="todo">[[TODO: intro to the tour]]</span></p>
+
+<div class="sp-tour sp-section">
+  {%- assign shots = "library,photo,search" | split: "," %}
+  {%- for shot in shots %}
+  <figure>
+    <div class="sp-card sp-shot">
+      <picture>
+        <source type="image/webp" srcset="{{ '/assets/img/screens/' | append: shot | append: '-800.webp' | relative_url }} 800w, {{ '/assets/img/screens/' | append: shot | append: '-1600.webp' | relative_url }} 1600w" sizes="(max-width: 72rem) 100vw, 70rem">
+        <img src="{{ '/assets/img/screens/' | append: shot | append: '-1600.webp' | relative_url }}" width="1600" height="1184" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" alt="[[TODO: alt text for the {{ shot }} screenshot]]">
+      </picture>
+    </div>
+    <figcaption>
+      <span class="sp-step">{{ forloop.index }} / {{ forloop.length }}</span><br>
+      <span class="todo">[[TODO: caption for the {{ shot }} screenshot]]</span>
+    </figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+
+<section class="sp-section">
+  <div class="sp-card sp-empty" style="margin:0 auto; max-width:none">
+    {% include icon.html name="hourglass_empty" %}
+    <span class="todo">[[TODO: "coming soon" card: live demo / video]]</span>
+  </div>
+</section>

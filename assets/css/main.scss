@@ -1,0 +1,25 @@
+---
+# Liquid runs first: the season x mode token blocks below come from
+# _data/themes.yml (generated from the app's themes.py -- see tools/sync_themes.py).
+---
+@use "base";
+@use "appbar";
+@use "components";
+@use "blog";
+
+/* ---- season tokens (mirrors themes.theme_css(); <html data-season data-theme>) ---- */
+{% for s in site.data.themes %}{% assign season = s[0] %}{% assign t = s[1] %}
+html[data-season="{{ season }}"] {
+  {% for kv in t.light %}--sp-{{ kv[0] | replace: "_", "-" }}: {{ kv[1] }};{% endfor %}
+  --sp-season-stripe: linear-gradient(90deg, {{ t.palette | join: ", " }});
+}
+html[data-season="{{ season }}"][data-theme="dark"] {
+  {% for kv in t.dark %}--sp-{{ kv[0] | replace: "_", "-" }}: {{ kv[1] }};{% endfor %}
+}
+@media (prefers-color-scheme: dark) {
+  html[data-season="{{ season }}"]:not([data-theme="light"]) {
+    {% for kv in t.dark %}--sp-{{ kv[0] | replace: "_", "-" }}: {{ kv[1] }};{% endfor %}
+  }
+}
+.sp-strip-{{ season }} { background: linear-gradient(90deg, {{ t.palette | join: ", " }}); }
+{% endfor %}

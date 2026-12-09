@@ -1,0 +1,15 @@
+<!doctype html>
+{%- include build-season.html %}
+<html lang="{{ site.lang | default: 'en' }}" data-season="{{ build_season }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main">
+{{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

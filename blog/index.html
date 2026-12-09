@@ -1,0 +1,16 @@
+---
+title: Blog
+permalink: /blog/
+---
+{%- if site.posts.size > 0 %}
+<ul class="sp-postlist sp-prose">
+  {%- for post in site.posts %}
+  <li>{% include postcard.html post=post %}</li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<div class="sp-empty">
+  {% include icon.html name="article" %}
+  <span class="todo">[[TODO: empty-blog message]]</span>
+</div>
+{%- endif %}

@@ -1,0 +1,6 @@
+{%- assign p = include.post -%}
+<a class="sp-card sp-postcard" href="{{ p.url | relative_url }}">
+  <h3>{{ p.title }}</h3>
+  <div class="sp-meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time>{% for tag in p.tags %}<span class="sp-chip sp-chip-primary">{{ tag }}</span>{% endfor %}</div>
+  {%- if p.description %}<p>{{ p.description }}</p>{% else %}<p>{{ p.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
+</a>

@@ -1,0 +1,39 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- include build-season.html %}
+<script>
+/* Theme boot: runs before the stylesheet paints, so there is no flash.
+   localStorage sp-theme = light|dark|system, sp-season = auto|spring|summer|fall|winter
+   (the app's mode + season choices). Mirrors themes.season_for(). */
+(function () {
+  var d = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function get(k, ok, dflt) { try { var v = localStorage.getItem(k); return ok.indexOf(v) < 0 ? dflt : v; } catch (e) { return dflt; } }
+  var SP = window.SP = {
+    seasons: ["winter", "spring", "summer", "fall"],
+    seasonFor: function (day) { return SP.seasons[Math.floor(((day.getMonth() + 1) % 12) / 3)]; },
+    theme: function () { return get("sp-theme", ["light", "dark", "system"], "system"); },
+    season: function () { return get("sp-season", ["auto", "spring", "summer", "fall", "winter"], "auto"); },
+    apply: function () {
+      var t = SP.theme(), s = SP.season();
+      d.setAttribute("data-theme", t === "system" ? (mq.matches ? "dark" : "light") : t);
+      d.setAttribute("data-season", s === "auto" ? SP.seasonFor(new Date()) : s);
+      d.setAttribute("data-theme-choice", t);
+      d.setAttribute("data-season-choice", s);
+    }
+  };
+  d.setAttribute("data-js", "");
+  SP.apply();
+  (mq.addEventListener ? mq.addEventListener("change", SP.apply) : mq.addListener(SP.apply));
+})();
+</script>
+<link rel="preload" href="{{ '/assets/fonts/material-icons.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="{{ site.data.themes[build_season].light.bg }}">
+{%- feed_meta %}
+{%- seo %}
